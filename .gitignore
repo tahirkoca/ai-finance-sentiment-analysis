@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Environment / secrets
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Proje çıktıları
+processed/
+tahminler/
+model_karsilastirma_raporu.pdf
+
+# Yerel veri (repo yalnızca kod)
+veriCek/**/*.xlsx
+veriCek/**/*.xls
+veriCek/**/*.csv
+
+# Yeniden oluşturulabilir sanal ortam (asla commitlenmesin)
+**/sanal_ortam/
