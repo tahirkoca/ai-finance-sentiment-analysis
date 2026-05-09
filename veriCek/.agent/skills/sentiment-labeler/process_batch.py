@@ -4,11 +4,14 @@ import json
 import os
 from google import genai
 
-# KONFIGURASYON
-API_KEY = "AIzaSyBM-H3S8kRNJTmX0jHcBOfAAUwHqE0hcVs"
+# KONFIGURASYON — anahtarı asla repoya yazmayın
+API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+if not API_KEY:
+    raise SystemExit("GEMINI_API_KEY veya GOOGLE_API_KEY ortam değişkenini ayarlayın.")
+
 INPUT_FILE = "parca_00.csv"
 OUTPUT_FILE = "etiketlenmis_parca_00.csv"
-RPM_LIMIT = 300 # Tier 1 Paid Tier sınırı
+RPM_LIMIT = 300  # Tier 1 Paid Tier sınırı
 
 client = genai.Client(api_key=API_KEY)
 
@@ -26,7 +29,7 @@ async def label_tweet(tweet_text):
 
 async def main():
     df = pd.read_csv(INPUT_FILE)
-    results =
+    results = []
     
     # Batch işleme (Saniyede 5 istek = 300 RPM)
     for i in range(0, len(df), 5):
